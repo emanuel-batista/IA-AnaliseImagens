@@ -1,0 +1,21 @@
+# Ambiente virtual
+.venv/
+
+# Dataset gerado (reproduzível via gerar_dataset.py)
+dataset/
+
+# Saídas geradas pelo treinamento
+historico_treinamento.png
+predicoes.png
+resultados_teste.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Claude Code
+.claude/
