@@ -143,3 +143,7 @@ plt.suptitle("Predições — 5 nao_peca + 5 peca")
 plt.tight_layout()
 plt.savefig("predicoes.png")
 plt.show()
+
+# --- Salvar o modelo ---
+model.save("modelo_pecas.h5")
+print("\nModelo salvo em: modelo_pecas.h5")

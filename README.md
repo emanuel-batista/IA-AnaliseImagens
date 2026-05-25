@@ -25,6 +25,8 @@ andre1805/
 ├── gerar_dataset.py          # Gerador de imagens sintéticas
 ├── analisar.py               # Treinamento, avaliação e predições
 ├── analisar.ipynb            # Notebook Jupyter equivalente
+├── api.py                    # Servidor da API com FastAPI
+├── modelo_pecas.h5           # Modelo CNN treinado
 ├── dataset/
 │   ├── train/                # 700 imagens (70%)
 │   │   ├── peca/             # 350 imagens
@@ -96,7 +98,7 @@ Dense(1, sigmoid)        → saída: 0.0 = nao_peca / 1.0 = peca
 ### 1. Instalar dependências
 
 ```bash
-pip install tensorflow pillow numpy matplotlib
+pip install tensorflow pillow numpy matplotlib fastapi uvicorn python-multipart
 ```
 
 ### 2. Gerar o dataset
@@ -113,10 +115,21 @@ python analisar.py
 
 Ou abrir `analisar.ipynb` no Jupyter.
 
-### 4. Saídas geradas
+### 4. Iniciar a API de Predição
+
+O modelo salvo em `modelo_pecas.h5` pode ser servido via API. Inicie a API com Uvicorn:
+
+```bash
+uvicorn api:app --reload
+```
+
+Acesse **http://127.0.0.1:8000/docs** no navegador para testar o envio de imagens via Swagger UI (rota `/predict/`).
+
+### 5. Saídas geradas
 
 | Arquivo | Conteúdo |
 |---|---|
+| `modelo_pecas.h5` | Arquivo que armazena o modelo treinado |
 | `historico_treinamento.png` | Gráfico de acurácia e loss por época |
 | `predicoes.png` | Grade com 10 predições anotadas (verde = correto, vermelho = errado) |
 | `resultados_teste.csv` | Predições completas: arquivo, classe real, classe predita, confiança |
